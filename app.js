@@ -22,7 +22,7 @@ const resultsTimeColumn = document.getElementById("resultsTimeColumn");
 
 let params = new URLSearchParams(window.location.search);
 
-let allTasks = ["zlivanje", "neboticniki", "mediane", "autocomplete", "vreca", "vzorec", "razporeditev"];
+let allTasks = ["zlivanje", "neboticniki", "mediane", "autocomplete", "vreca", "vzorec", "razporeditev", "druga"];
 let curTask = 0;
 let placementColours = ["#ffe469", "#c9dde5", "#d46751", "#ffffff", "#705159"];
 let placementImages = [`<img src="assets/1st.png", style="width: 64px;">`,
