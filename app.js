@@ -76,7 +76,7 @@ async function updateResults(index) {
             }
         });
 
-        username = nameRequest.text();
+        username = await nameRequest.text();
         localStorage.setItem("taskUsername", username);
     }
 
