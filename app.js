@@ -80,6 +80,8 @@ async function updateResults(index) {
         localStorage.setItem("taskUsername", username);
     }
 
+    taskSelect.selectedIndex = curTask;
+
     formatResults(index);
 }
 
@@ -126,6 +128,11 @@ resultsText.innerHTML = "";
     resultsText.innerHTML = wholeAssTable;
 }
 
+taskSelect.onchange = () => {
+    curTask = taskSelect.selectedIndex;
+    updateResults(curTask);
+}
+
 resultsDiv.onmouseenter = () => {
     upArrow.style.display = "block";
     downArrow.style.display = "block";
@@ -136,6 +143,7 @@ upArrow.onclick = () => {
         curTask--;
         updateResults(curTask);
     }
+    selectedTask
 }
 
 downArrow.onclick = () => {
