@@ -143,7 +143,6 @@ upArrow.onclick = () => {
         curTask--;
         updateResults(curTask);
     }
-    selectedTask
 }
 
 downArrow.onclick = () => {
