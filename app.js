@@ -33,6 +33,10 @@ let placementImages = [`<img src="assets/1st.png", style="width: 64px;">`,
 let results = {};
 let username = "";
 
+const esc = s => String(s).replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+}[c]));
+
 const resultsOldRendering = resultsText.style.display;
 
 async function fetchResults() {
@@ -54,6 +58,10 @@ async function fetchResults() {
 fetchResults();
 
 function generateResultRow(index, name, time) {
+    time = time !== null && time !== "" && Number.isFinite(Number(time))
+    ? Number(time)
+    : null;
+
     placementString = time ? `<div class="rank-blob" style="--his-color: ${placementColours[Math.min(index, 3)]}">
                         <div class="whiteWithStroke">${index < 3 ? placementImages[index] : index+1 + "."}</div>
                         </div>` :
@@ -61,7 +69,7 @@ function generateResultRow(index, name, time) {
                         <div class="whiteWithStroke">DNF</div>
                         </div>`;
 
-    nameString = `<div>${name}</div>`;
+    nameString = `<div>${esc(name)}</div>`;
 
     timeString = `<div>${time ? time + "ms" : "X"}</div>`;
 
