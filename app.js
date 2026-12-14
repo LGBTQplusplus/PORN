@@ -66,7 +66,7 @@ function generateResultRow(index, name, time) {
 }
 
 async function updateResults(index) {
-    if (!localStorage.getItem("taskUsername") && localStorage.getItem("sessionId")) {
+    if ((!localStorage.getItem("taskUsername") || localStorage.getItem("taskUsername") === "[object Promise]") && localStorage.getItem("sessionId")) {
         let nameRequest = await fetch("https://secret-worker.nejc-gostisa.workers.dev/", {
             method: "GET",
             headers: {
@@ -88,7 +88,7 @@ async function updateResults(index) {
 function formatResults(index) {
     if (index < 0 || index >= allTasks.length) return "";
 
-resultsText.innerHTML = "";
+    resultsText.innerHTML = "";
 
     const task = allTasks[index];
     taskName.textContent = task;
@@ -118,7 +118,9 @@ resultsText.innerHTML = "";
     for (let i = 0; i < data.length; i++) {
         let result = generateResultRow(i, data[i]["username"], data[i]["time"]);
         
-        wholeAssTable += `<tr>
+        wholeAssTable += `<tr ${data[i]["username"] == localStorage.getItem("taskUsername") ?
+            `style="background-color: #aecaae"` : ""
+        }>
                                 <td>${result[0]}</td>
                                 <td>${result[1]}</td>
                                 <td>${result[2]}</td>
