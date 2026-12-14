@@ -15,6 +15,7 @@ const upperResults = document.getElementById("upperResults");
 const lowerResults = document.getElementById("lowerResults");
 const taskName = document.getElementById("taskName");
 const noSubmissionsYet =document.getElementById("noSubmissionsYetDiv");
+const divHoldingResultsTable = document.getElementById("resultsDiv");
 const resultsText = document.getElementById("results");
 const resultsPlacementColumn = document.getElementById("resultsPlacementColumn");
 const resultsNameColumn = document.getElementById("resultsNameColumn");
@@ -31,6 +32,8 @@ let placementImages = [`<img src="assets/1st.png", style="width: 64px;">`,
 
 let results = {};
 let username = "";
+
+const resultsOldRendering = resultsText.style.display;
 
 async function fetchResults() {
     results = await fetch("https://secret-worker.nejc-gostisa.workers.dev/", {
@@ -98,6 +101,7 @@ function formatResults(index) {
     if (data.length === 0) {
         console.log("no submissions for " + task);
         noSubmissionsYet.style.display = "flex";
+        divHoldingResultsTable.style.display = "none";
 
         resultsPlacementColumn.innerHTML = "";
         resultsNameColumn.innerHTML = "";
@@ -106,6 +110,7 @@ function formatResults(index) {
     }
 
     noSubmissionsYet.style.display = "none";
+    divHoldingResultsTable.style.display = "block";
 
     data.sort((a, b) => {
         if (!a["time"]) return 1;
