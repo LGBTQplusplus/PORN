@@ -57,12 +57,39 @@ async function fetchResults() {
 
 fetchResults();
 
+function formatTime(time) {
+    if (!time) {
+        return "X";
+    } else {
+        if (time > 0) {
+            return time + "ms";
+        } else {
+            switch (Math.floor(-time / 1000)) {
+                case 0:
+                    return `<small>TLE on test ${-time % 1000}</small>`
+                case 1:
+                    return `<small>Wrong answer on test ${-time % 1000}</small>`
+                case 2:
+                    return `<small>Crash on test ${-time % 1000}</small>`
+                case 3:
+                    return `<small>Did not compile</small>`
+                case 4:
+                    return `<small>Output exceeded on test ${-time % 1000}</small>`
+                case 5:
+                    return `<small>Disallowed syscall on test ${-time % 1000}</small>`
+                default:
+                    return "<small>Unknown error</small>"
+            }
+        }
+    }
+}
+
 function generateResultRow(index, name, time) {
     time = time !== null && time !== "" && Number.isFinite(Number(time))
     ? Number(time)
     : null;
 
-    placementString = time ? `<div class="rank-blob" style="--his-color: ${placementColours[Math.min(index, 3)]}">
+    placementString = time && time > 0 ? `<div class="rank-blob" style="--his-color: ${placementColours[Math.min(index, 3)]}">
                         <div class="whiteWithStroke">${index < 3 ? placementImages[index] : index+1 + "."}</div>
                         </div>` :
                         `<div class="rank-blob" style="--his-color: ${placementColours[4]}">
@@ -71,7 +98,7 @@ function generateResultRow(index, name, time) {
 
     nameString = `<div>${esc(name)}</div>`;
 
-    timeString = `<div>${time ? time + "ms" : "X"}</div>`;
+    timeString = `<div>${formatTime(time)}</div>`;
 
     return [placementString, nameString, timeString];
 }
@@ -123,7 +150,10 @@ function formatResults(index) {
     data.sort((a, b) => {
         if (!a["time"]) return 1;
         if (!b["time"]) return -1;
-        return a["time"] - b["time"];
+        if (a["time"] * b["time"] < 0) {
+            return -a["time"];
+        }
+        return Math.abs(a["time"]) - Math.abs(b["time"]);
     });
 
     let wholeAssTable = "";
