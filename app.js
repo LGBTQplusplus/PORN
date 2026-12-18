@@ -34,7 +34,7 @@ let urlArray = ["https://ucilnica.fri.uni-lj.si/mod/assign/view.php?id=53070", /
     "https://ucilnica.fri.uni-lj.si/mod/assign/view.php?id=53075", // druga
     "https://ucilnica.fri.uni-lj.si/mod/assign/view.php?id=60002", // premer
     "https://ucilnica.fri.uni-lj.si/mod/assign/view.php?id=54236", // otoki
-    "",
+    "https://ucilnica.fri.uni-lj.si/mod/assign/view.php?id=53076", // funkcije
     "",
     "",
     "",
@@ -42,7 +42,7 @@ let urlArray = ["https://ucilnica.fri.uni-lj.si/mod/assign/view.php?id=53070", /
     "",
 ];
 
-let allTasks = ["zlivanje", "neboticniki", "mediane", "autocomplete", "vreca", "vzorec", "razporeditev", "druga", "premer", "otoki"];
+let allTasks = ["zlivanje", "neboticniki", "mediane", "autocomplete", "vreca", "vzorec", "razporeditev", "druga", "premer", "otoki", "funkcije"];
 let curTask = 0;
 let placementColours = ["#ffe469", "#c9dde5", "#d46751", "#ffffff", "#705159"];
 let placementImages = [`<img src="assets/1st.png", style="width: 64px;">`,
