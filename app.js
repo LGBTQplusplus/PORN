@@ -6,6 +6,7 @@ const taskSelect = document.getElementById("homework");
 const discordLogin = document.getElementById("loginDiscord");
 const fileConfirm = document.getElementById("fileConfirm");
 const loadingGif = document.getElementById("loadingGif");
+const goToUcilnica = document.getElementById("goToUcilnica");
 
 const resultsDiv = document.getElementById("resultsSide");
 
@@ -23,6 +24,24 @@ const resultsTimeColumn = document.getElementById("resultsTimeColumn");
 
 let params = new URLSearchParams(window.location.search);
 
+let urlArray = ["https://ucilnica.fri.uni-lj.si/mod/assign/view.php?id=53070", // zlivanje
+    "https://ucilnica.fri.uni-lj.si/mod/assign/view.php?id=53071", // neboticniki
+    "https://ucilnica.fri.uni-lj.si/mod/assign/view.php?id=53353", // mediane
+    "https://ucilnica.fri.uni-lj.si/mod/assign/view.php?id=53699", // autocomplete
+    "https://ucilnica.fri.uni-lj.si/mod/assign/view.php?id=53072", // vreca
+    "https://ucilnica.fri.uni-lj.si/mod/assign/view.php?id=53073", // vzorec
+    "https://ucilnica.fri.uni-lj.si/mod/assign/view.php?id=53074", // razporeditev
+    "https://ucilnica.fri.uni-lj.si/mod/assign/view.php?id=53075", // druga
+    "https://ucilnica.fri.uni-lj.si/mod/assign/view.php?id=60002", // premer
+    "https://ucilnica.fri.uni-lj.si/mod/assign/view.php?id=54236", // otoki
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+];
+
 let allTasks = ["zlivanje", "neboticniki", "mediane", "autocomplete", "vreca", "vzorec", "razporeditev", "druga", "premer", "otoki"];
 let curTask = 0;
 let placementColours = ["#ffe469", "#c9dde5", "#d46751", "#ffffff", "#705159"];
@@ -32,6 +51,9 @@ let placementImages = [`<img src="assets/1st.png", style="width: 64px;">`,
 
 let results = {};
 let username = "";
+
+let data;
+let curTaskHasMyName;
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -66,19 +88,19 @@ function formatTime(time) {
         } else {
             switch (Math.floor(-time / 1000)) {
                 case 0:
-                    return `<small>TLE on test ${-time % 1000}</small>`
+                    return `TLE on test ${-time % 1000}`
                 case 1:
-                    return `<small>Wrong answer on test ${-time % 1000}</small>`
+                    return `Wrong answer on test ${-time % 1000}`
                 case 2:
-                    return `<small>Crash on test ${-time % 1000}</small>`
+                    return `Crash on test ${-time % 1000}`
                 case 3:
-                    return `<small>Did not compile</small>`
+                    return `Did not compile`
                 case 4:
-                    return `<small>Output exceeded on test ${-time % 1000}</small>`
+                    return `Output exceeded on test ${-time % 1000}`
                 case 5:
-                    return `<small>Disallowed syscall on test ${-time % 1000}</small>`
+                    return `Disallowed syscall on test ${-time % 1000}`
                 default:
-                    return "<small>Unknown error</small>"
+                    return "Unknown error"
             }
         }
     }
@@ -121,6 +143,12 @@ async function updateResults(index) {
     taskSelect.selectedIndex = curTask;
 
     formatResults(index);
+
+    if (curTaskHasMyName) {
+        goToUcilnica.style.display = "block";
+    } else {
+        goToUcilnica.style.display = "none";
+    }
 }
 
 function formatResults(index) {
@@ -131,7 +159,7 @@ function formatResults(index) {
     const task = allTasks[index];
     taskName.textContent = task;
 
-    const data = results[task] || [];
+    data = results[task] || [];
 
     if (data.length === 0) {
         console.log("no submissions for " + task);
@@ -158,6 +186,8 @@ function formatResults(index) {
 
     let wholeAssTable = "";
 
+    curTaskHasMyName = false;
+
     for (let i = 0; i < data.length; i++) {
         let result = generateResultRow(i, data[i]["username"], data[i]["time"]);
         
@@ -168,6 +198,10 @@ function formatResults(index) {
                                 <td>${result[1]}</td>
                                 <td>${result[2]}</td>
                             </tr>`
+
+        if (data[i]["username"] == localStorage.getItem("taskUsername")) {
+            curTaskHasMyName = true;
+        }
     }
 
     resultsText.innerHTML = wholeAssTable;
@@ -188,6 +222,10 @@ upArrow.onclick = () => {
         curTask--;
         updateResults(curTask);
     }
+}
+
+goToUcilnica.onclick = () => {
+    window.location.href = urlArray[curTask];
 }
 
 downArrow.onclick = () => {
